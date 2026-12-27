@@ -6,10 +6,12 @@ from typing import TYPE_CHECKING
 
 import toga
 
+from gloria.database.groups import all_groups
 from gloria.gui import messages
 from gloria.gui.screens.home import home_styles as styles
 from gloria.gui.screens.home.home_methods import HomeMethods
 from gloria.gui.widgets.header.header import Header
+from gloria.gui.widgets.row_list.row_list import RowList
 
 if TYPE_CHECKING:
     from gloria.gui.navigation import Navigator
@@ -20,7 +22,11 @@ class HomeScreen(toga.Box, HomeMethods):
         super().__init__(style=styles.SCREEN)
         self.navigator = navigator
         self.add(Header("", on_import=self.start_import))
-        self.add(self._empty_hint())
+        groups = all_groups()
+        if groups:
+            self.add(RowList(groups, on_open=self.open_group))
+        else:
+            self.add(self._empty_hint())
 
     def _empty_hint(self) -> toga.Box:
         hint = toga.Label(messages.EMPTY_HOME, style=styles.HINT)

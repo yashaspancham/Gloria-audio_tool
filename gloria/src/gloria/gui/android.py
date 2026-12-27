@@ -36,3 +36,9 @@ def set_back_action(action: Callable[[], None]) -> None:
 def send_to_background() -> None:
     """Leave the app without closing it, so audio can keep playing."""
     toga.App.app._impl.native.moveTaskToBack(True)
+
+
+def to_pixels(size: int) -> int:
+    """Turn a size that looks the same on every phone into this phone's pixels."""
+    metrics = toga.App.app._impl.native.getResources().getDisplayMetrics()
+    return round(size * metrics.density)
