@@ -126,7 +126,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F8    | Show all groups on the home page, or an import hint if there are none    | Done        |
 | F9    | Open a group to see its files                                            | Done        |
 | F2    | Import files from the home page as a new group                           | Done        |
-| F5    | Ignore unsupported files, and show a toast if there is nothing to import | Not started |
+| F5    | Ignore unsupported files, and show a toast if there is nothing to import | Done        |
 | F6    | Check for free storage before importing                                  | Not started |
 | F4    | Show a loading screen during an import                                   | Not started |
 | F1    | Import a folder from the home page as a new group                        | Not started |
