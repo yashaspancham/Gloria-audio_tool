@@ -167,6 +167,9 @@ base_theme = "Theme.Material3.DayNight"
 
 build_gradle_dependencies = [
     "com.google.android.material:material:1.13.0",
+    # Plays audio, also in the background
+    "androidx.media3:media3-exoplayer:1.11.2",
+    "androidx.media3:media3-session:1.11.2",
     # Needed for DetailedList
     # "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
     # Needed for MapView
@@ -175,10 +178,26 @@ build_gradle_dependencies = [
     # "androidx.webkit:webkit:1.15.0",
 ]
 
-# Needed for WebView
-# build_gradle_extra_content="""
-# chaquopy.defaultConfig.staticProxy("toga_android.widgets.internal.webview")
-# """
+# Python classes that Android needs to see as Java classes
+build_gradle_extra_content = """
+chaquopy.defaultConfig.staticProxy("gloria.player.playback_service", "gloria.player.playing_listener")
+"""
+
+android_manifest_application_extra_content = """
+<service
+    android:name="gloria.player.playback_service.PlaybackService"
+    android:exported="true"
+    android:foregroundServiceType="mediaPlayback">
+    <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService" />
+    </intent-filter>
+</service>
+"""
+
+[tool.briefcase.app.gloria.android.permission]
+"android.permission.FOREGROUND_SERVICE" = true
+"android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" = true
+"android.permission.WAKE_LOCK" = true
 
 # Web deployments
 [tool.briefcase.app.gloria.web]
