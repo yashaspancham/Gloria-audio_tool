@@ -20,3 +20,7 @@ NO_SUPPORTED_AUDIO = "No supported audio found"
 NO_SPACE = "No space"
 NO_SPACE_DETAILS = "Not enough space to import. Free up some storage and try again."
 OK = "OK"
+
+PLAY = "Play"
+PAUSE = "Pause"
+UNABLE_TO_PLAY = "Unable to play {name}"

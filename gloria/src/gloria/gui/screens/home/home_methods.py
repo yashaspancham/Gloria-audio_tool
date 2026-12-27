@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from gloria.database.files import files_in_group
 from gloria.database.models import AudioGroup
 from gloria.gui import messages
 from gloria.gui.dialogs.import_choice.import_choice import ImportChoiceDialog
@@ -39,3 +40,15 @@ class HomeMethods:
 
     def open_group(self: HomeScreen, group: AudioGroup) -> None:
         self.navigator.show_group(group.id)
+
+    def play_group(self: HomeScreen, group: AudioGroup) -> None:
+        playback = self.navigator.playback
+        if group.id == playback.group_id:
+            playback.toggle()
+        else:
+            files = files_in_group(group.id)
+            playback.play(files, start=files[0])
+
+    def show_playback(self: HomeScreen) -> None:
+        playback = self.navigator.playback
+        self.rows.show_playing(playback.group_id, playback.is_playing)

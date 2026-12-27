@@ -1,38 +1,78 @@
 """Plays audio with Android's Media3 player."""
 
 from collections.abc import Callable
+from pathlib import Path
 
 import toga
 from android.content import Intent
+from android.net import Uri
 from androidx.media3.common import AudioAttributes, C, MediaItem, MediaMetadata
+from androidx.media3.common.util import Util
 from androidx.media3.exoplayer import ExoPlayer
 from androidx.media3.session import MediaSession
+from java.io import File
 
+from gloria.database.models import AudioFile
 from gloria.player.playback_service import SERVICE_CLASS, share_session
 from gloria.player.playing_listener import PlayingListener
 
 
 class Playback:
-    def __init__(self, on_playing_changed: Callable[[bool], None]) -> None:
+    """Plays one group at a time. Next and previous stay inside that group."""
+
+    def __init__(self, audio_folder: Path) -> None:
+        self.audio_folder = audio_folder
+        self.group_id: int | None = None
+        # The screen replaces these two to follow what happens.
+        self.on_changed: Callable[[], None] = lambda: None
+        self.on_error: Callable[[str], None] = lambda file_name: None
         self.context = toga.App.app._impl.native.getApplicationContext()
         self.player = self._create_player()
-        self.listener = PlayingListener(on_playing_changed)
+        self.listener = PlayingListener(
+            lambda: self.on_changed(), lambda: self.on_error(self.file_name)
+        )
         self.player.addListener(self.listener)
         share_session(MediaSession.Builder(self.context, self.player).build())
 
-    def play_file(self, uri: str, name: str) -> None:
+    @property
+    def file_id(self) -> int | None:
+        """The file that is loaded, playing or paused."""
+        item = self.player.getCurrentMediaItem()
+        return None if item is None else int(item.mediaId)
+
+    @property
+    def file_name(self) -> str:
+        return str(self.player.getMediaMetadata().title or "")
+
+    @property
+    def is_playing(self) -> bool:
+        """Whether to show a pause button."""
+        return not Util.shouldShowPlayButton(self.player)
+
+    def play(self, files: list[AudioFile], start: AudioFile) -> None:
+        """Play the start file, with the other files of its group around it."""
         self._start_service()
-        details = MediaMetadata.Builder().setTitle(name).build()
-        item = MediaItem.Builder().setUri(uri).setMediaMetadata(details).build()
-        self.player.setMediaItem(item)
+        self.group_id = start.group_id
+        self.player.clearMediaItems()
+        for file in files:
+            self.player.addMediaItem(self._media_item(file))
+        self.player.seekTo(files.index(start), 0)
         self.player.prepare()
         self.player.play()
 
     def toggle(self) -> None:
-        if self.player.isPlaying():
-            self.player.pause()
-        else:
-            self.player.play()
+        """Play or pause. After the last file has ended, it plays again."""
+        Util.handlePlayPauseButtonAction(self.player)
+
+    def _media_item(self, file: AudioFile) -> MediaItem:
+        path = str(self.audio_folder / file.stored_name)
+        return (
+            MediaItem.Builder()
+            .setMediaId(str(file.id))
+            .setUri(Uri.fromFile(File(path)))
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(file.name).build())
+            .build()
+        )
 
     def _create_player(self) -> ExoPlayer:
         attributes = (

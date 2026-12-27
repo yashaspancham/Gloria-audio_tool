@@ -23,4 +23,12 @@ class GroupMethods:
             self.navigator.show_group(self.group_id)
 
     def play_file(self: GroupScreen, file: AudioFile) -> None:
-        """Playing is added with F12."""
+        playback = self.navigator.playback
+        if file.id == playback.file_id:
+            playback.toggle()
+        else:
+            playback.play(self.rows.items, start=file)
+
+    def show_playback(self: GroupScreen) -> None:
+        playback = self.navigator.playback
+        self.rows.show_playing(playback.file_id, playback.is_playing)
