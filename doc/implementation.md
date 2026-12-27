@@ -139,7 +139,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F17   | Pause for calls and when headphones disconnect, and resume after calls   | Done        |
 | F10   | Rename a group or file                                                   | Done        |
 | F11   | Delete a group or file                                                   | Done        |
-| F18   | Work offline, with no ads, accounts or tracking                          | Not started |
+| F18   | Work offline, with no ads, accounts or tracking                          | Done        |
 
 The audio test already proved that F15, F16 and F17 are possible, but they still have to be built into the real app.
 
