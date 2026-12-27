@@ -1,0 +1,76 @@
+# Gloria: Project log
+
+| **Author**       | Claude Code |
+| ---------------- | ----------- |
+| **Reviewer**     | Yashas      |
+| **Created**      | 2026-12-27  |
+| **Last updated** | 2026-12-27  |
+
+Read this first if you are picking up the project, whether you are a person or an AI agent. It says where things stand, what was decided and why, and what happened.
+
+**Keeping it up to date:** whenever something is decided or finished, update **Where things stand**, and add a row to **Decisions** or **History**. Never delete a decision. If it changes, mark the old one as replaced and add a new one.
+
+## Where things stand
+
+- **Done:** requirements, wireframe, features and testing doc, and setup. A "Hello from Gloria" app runs in the Android emulator.
+- **Not started:** every MVP feature (F1 to F18).
+- **Next:** agree on the Git rules, the last open part of the [style guide](style.md). After that, connect the project to GitHub (Yashas is making the repo), then build a small test that plays audio with the screen off, with lock screen controls and pausing for calls.
+- **Biggest risk:** nobody has shown yet that Python can do background playback well on Android (F15 to F17). If the test fails, go back to Kotlin.
+- **Out of date:** part 2 of [implementation.md](implementation.md) still describes the Kotlin plan. Update it after the audio test.
+
+## Where to find things
+
+| What                                | Where                                                               |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| What the app must do                | [requirements.md](requirements.md)                                  |
+| Features and how to test them       | [features-and-testing.md](features-and-testing.md)                  |
+| Setup steps and the build plan      | [implementation.md](implementation.md)                              |
+| How the repo and code are organised | [style.md](style.md)                                                |
+| Tokens used in each phase           | [token-usage.md](token-usage.md)                                    |
+| Wireframe                           | [Figma](https://www.figma.com/design/QfAE80bBKT9PIhWy3OzaXM/Gloria) |
+| App code                            | `gloria/src/gloria/app.py`                                          |
+
+## Decisions
+
+**Status:** *Agreed* means Yashas decided or approved it. *To confirm* means Claude chose it and Yashas has not confirmed it yet.
+
+| Index | Date       | Decision                                                                                                                               | Why                                                                                               | Status           |
+| ----- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------- |
+| D-1   | 2026-12-26 | Ignore unsupported files without a pop-up; show a red toast if there is nothing to import                                              | Simpler than listing the files                                                                    | Agreed           |
+| D-2   | 2026-12-26 | An import cannot be cancelled once it starts                                                                                           | Yashas's choice                                                                                   | Agreed           |
+| D-3   | 2026-12-26 | Inside a group, + imports files only and adds them to that group                                                                       | Yashas's choice                                                                                   | Agreed           |
+| D-4   | 2026-12-26 | Groups and files can both be renamed and deleted; deleting the last file deletes the group                                             | Avoids empty groups                                                                               | Agreed           |
+| D-5   | 2026-12-26 | Renaming changes only the name in Gloria, not the original file                                                                        | Originals must never change                                                                       | To confirm       |
+| D-6   | 2026-12-26 | Move auto-play next (R-18) from V1 to the MVP and keep its number                                                                      | Otherwise playback stops after every file                                                         | Agreed           |
+| D-7   | 2026-12-26 | Leave interrupted imports, such as the phone dying, out of the MVP                                                                     | Keeps the MVP small                                                                               | Agreed           |
+| D-8   | 2026-12-27 | Postpone GUI design until after the MVP                                                                                                | Ship sooner                                                                                       | Agreed           |
+| D-9   | 2026-12-27 | Do not define a file order; use whatever the code gives                                                                                | Keeps the MVP small                                                                               | Agreed           |
+| D-10  | 2026-12-27 | Resume after a call, but stay paused after headphones disconnect                                                                       | Audio should not suddenly play out loud                                                           | Agreed           |
+| D-11  | 2026-12-27 | Use Kotlin                                                                                                                             | Best support for background audio                                                                 | Replaced by D-12 |
+| D-12  | 2026-12-27 | Try Python first. Claude recommended Kotlin                                                                                            | Yashas knows Python                                                                               | Agreed           |
+| D-13  | 2026-12-27 | Use BeeWare (Briefcase and Toga) to make the Python app                                                                                | It builds Android apps on Windows and can call Android's Java libraries                           | Agreed           |
+| D-14  | 2026-12-27 | Use an emulator for now, and a real phone for the final checks                                                                         | No phone needed to start                                                                          | Agreed           |
+| D-15  | 2026-12-27 | Use Briefcase's default emulator, Android 12                                                                                           | It was the default and needs no extra setup                                                       | To confirm       |
+| D-16  | 2026-12-27 | Support Android 10 and newer                                                                                                           | Fewer old versions to test. Not set in the app yet                                                | To confirm       |
+| D-17  | 2026-12-27 | If copying fails partway, delete the copied files and show a red "Unable to import" toast                                              | Otherwise the app could get stuck on the loading screen. Not in the requirements or wireframe yet | To confirm       |
+| D-18  | 2026-12-27 | Placeholders in `gloria/pyproject.toml`: app ID `com.example.gloria`, email `author@example.com`, website `https://example.com/gloria` | Briefcase asks for them. Change them before publishing                                            | To confirm       |
+| D-19  | 2026-12-27 | MIT licence as a placeholder                                                                                                           | Briefcase asks for one, and Gloria is open source                                                 | To confirm       |
+| D-20  | 2026-12-27 | Every widget and screen has its own folder with four files: widget, methods, functions and styles                                      | Yashas's choice, based on how Angular splits components                                           | Agreed           |
+| D-21  | 2026-12-27 | At most 200 lines per code file and 50 lines per function or method                                                                    | Yashas's choice                                                                                   | Agreed           |
+| D-22  | 2026-12-27 | Separate folders for the GUI, database, importer and player. Inside the GUI, separate folders for screens, widgets, dialogs and toasts | Yashas's choice: one folder for each part                                                         | Agreed           |
+| D-23  | 2026-12-27 | Keep all toast and dialog text in `gui/messages.py`                                                                                    | Wording is easy to find and change                                                                | Agreed           |
+| D-24  | 2026-12-27 | Decide how to test the code after the MVP is built. The tests in the features doc stay as they are                                     | Yashas's choice                                                                                   | Agreed           |
+| D-25  | 2026-12-27 | The size limits in D-21 are soft: the author checks them, not a tool                                                                   | Yashas's choice, for now                                                                          | Agreed           |
+
+## History
+
+| Date       | What happened                                                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-23 | Requirements written                                                                                                                                                                |
+| 2026-12-26 | Yashas drew the wireframe in Figma. It was checked against the requirements, and both were updated                                                                                  |
+| 2026-12-27 | Features and testing doc written: 18 features, each with a test and linked to its requirements                                                                                      |
+| 2026-12-27 | Implementation doc written for Kotlin, then the plan changed to Python                                                                                                              |
+| 2026-12-27 | Yashas turned on Windows Hypervisor Platform. Claude installed BeeWare, Java 17, the Android SDK and the emulator, and accepted Google's Android SDK licence with Yashas's go-ahead |
+| 2026-12-27 | Blank app created and checked on Windows and in the emulator. The template's one test passed                                                                                        |
+| 2026-12-27 | Style guide skeleton written, waiting for Yashas to review it                                                                                                                       |
+| 2026-12-27 | Project put in Git on the `main` branch, with docs and code in one repo. First commit made                                                                                          |
