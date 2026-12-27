@@ -22,11 +22,10 @@ class HomeScreen(toga.Box, HomeMethods):
         super().__init__(style=styles.SCREEN)
         self.navigator = navigator
         self.add(Header("", on_import=self.start_import))
-        groups = all_groups()
-        if groups:
-            self.add(RowList(groups, on_open=self.open_group))
-        else:
-            self.add(self._empty_hint())
+        self.rows = RowList(
+            all_groups(), on_open=self.open_group, on_play=self.play_group
+        )
+        self.add(self.rows if self.rows.items else self._empty_hint())
 
     def _empty_hint(self) -> toga.Box:
         hint = toga.Label(messages.EMPTY_HOME, style=styles.HINT)

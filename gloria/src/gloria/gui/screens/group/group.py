@@ -29,4 +29,7 @@ class GroupScreen(toga.Box, GroupMethods):
                 on_back=navigator.show_home,
             )
         )
-        self.add(RowList(files_in_group(group_id), on_open=self.play_file))
+        self.rows = RowList(
+            files_in_group(group_id), on_open=self.play_file, on_play=self.play_file
+        )
+        self.add(self.rows)

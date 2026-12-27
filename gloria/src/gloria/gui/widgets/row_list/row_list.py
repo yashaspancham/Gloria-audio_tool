@@ -19,10 +19,18 @@ Item = AudioGroup | AudioFile
 
 
 class RowList(toga.Box, RowListMethods):
-    def __init__(self, items: list[Item], on_open: Callable[[Item], None]) -> None:
+    def __init__(
+        self,
+        items: list[Item],
+        on_open: Callable[[Item], None],
+        on_play: Callable[[Item], None],
+    ) -> None:
         super().__init__(style=styles.LIST)
         self.items = items
         self.on_open = on_open
+        self.on_play = on_play
+        self.current_id: int | None = None
+        self.is_playing = False
         self.adapter = RowsAdapter(self)
         native_list = ListView(self._impl.native.getContext())
         native_list.setDivider(None)
