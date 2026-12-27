@@ -12,10 +12,10 @@ Read this first if you are picking up the project, whether you are a person or a
 
 ## Where things stand
 
-- **Done:** requirements, wireframe, features and testing doc, and setup. A "Hello from Gloria" app runs in the Android emulator.
+- **Done:** requirements, wireframe, features and testing doc, setup, and all MVP features.
 - **MVP progress:** see the status table in [implementation.md](implementation.md).
-- **Next:** build G1, the first item in that table.
-- **Audio test passed:** Python can play audio in the background on Android. Still untested: a real phone, unplugging headphones, newer Android versions, and swiping the app away while it plays.
+- **Next:** Yashas tries the MVP. Then decide how to test it, and confirm the "To confirm" decisions below.
+- **Only tested in the emulator (Android 12):** a real phone and newer Android versions are still untested.
 
 ## Where to find things
 
@@ -71,7 +71,17 @@ Read this first if you are picking up the project, whether you are a person or a
 | D-33  | 2026-12-27 | Add six groundwork items (G1 to G6) and build from top to bottom                                                                       | The features need them, and none of the docs listed them                                                       | To confirm       |
 | D-34  | 2026-12-27 | Use SQLite for the database                                                                                                            | It comes with Python, so nothing extra is needed                                                               | To confirm       |
 | D-35  | 2026-12-27 | Each item in the status table gets its own branch, merged into `main` when it is done, one after another                               | Yashas's choice                                                                                                | Agreed           |
-| D-36  | 2026-12-27 | Back on the home page sends the app to the background instead of closing it                                                            | Closing it can stop the audio and break reopening the app                                                      | To confirm       |
+| D-36  | 2026-12-27 | Back on the home page sends the app to the background instead of closing it                                                            | On Android 10 and 11, Back would close the screen. Android 12 and newer already work this way                  | To confirm       |
+| D-37  | 2026-12-27 | Use a coloured snackbar for toasts                                                                                                     | Android's own toasts cannot be coloured                                                                        | To confirm       |
+| D-38  | 2026-12-27 | Use Android's own list for groups and files                                                                                            | It stays fast with hundreds of files, and shortens long names                                                  | To confirm       |
+| D-39  | 2026-12-27 | Leave out GUI files that would be empty, instead of always making four                                                                 | Simple pop-ups only need one file                                                                              | To confirm       |
+| D-40  | 2026-12-27 | Name a new group after the first file's full name, including the extension                                                             | R-4 says to use the first file                                                                                 | To confirm       |
+| D-41  | 2026-12-27 | Sort the files of a folder by name, with "Part 2" before "Part 10", then each subfolder in the same way                                | R-2 does not give an order                                                                                     | To confirm       |
+| D-42  | 2026-12-27 | Previous goes back to the start of the file first, and to the file before it if tapped in the first 3 seconds                          | Media3's default, and how most players work                                                                    | To confirm       |
+| D-43  | 2026-12-27 | Deleting the file in the player bar stops playback and hides the bar                                                                   | There is nothing left to show                                                                                  | To confirm       |
+| D-44  | 2026-12-27 | Keep the audio and database in Android's no-backup folder                                                                              | Otherwise Android can copy them to Google Drive (R-15)                                                         | To confirm       |
+| D-45  | 2026-12-27 | Keep 50 MB free when checking the storage                                                                                              | So that the phone keeps working after an import                                                                | To confirm       |
+| D-46  | 2026-12-27 | If a file cannot be played, show a red "Unable to play" toast and go on to the next one                                                | One bad file should not stop the group. Not in the requirements or wireframe yet                               | To confirm       |
 
 ## History
 
@@ -93,3 +103,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | README moved to the top of the repo, with the development setup steps. A code change takes about 9 seconds to appear in the emulator                                                          |
 | 2026-12-27 | Added and tested `tools/dev.py` and `tools/build.py`: updating on save, saving during an update, showing a code mistake, stopping with Ctrl+C, and building from a clean copy                 |
 | 2026-12-27 | Part 2 of the implementation doc rewritten for Python, with a status table                                                                                                                    |
+| 2026-12-27 | All MVP items (G1 to G6, F1 to F18) built and tested in the emulator, each on its own branch. Also tested: an import that is cut off, 300 files in one group, dark mode switching while playing, and swiping the app away while playing |

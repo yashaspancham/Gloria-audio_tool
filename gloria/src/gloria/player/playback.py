@@ -17,6 +17,7 @@ from androidx.media3.exoplayer.source import DefaultMediaSourceFactory
 from androidx.media3.extractor import DefaultExtractorsFactory
 from androidx.media3.session import MediaSession
 from java.io import File
+from java.util import ArrayList
 
 from gloria.database.models import AudioFile
 from gloria.player.playback_service import SERVICE_CLASS, share_session
@@ -45,7 +46,7 @@ class Playback:
         self.context = toga.App.app._impl.native.getApplicationContext()
         self.player = self._create_player()
         self.listener = PlayingListener(
-            lambda: self.on_changed(), lambda: self.on_error(self.file_name)
+            lambda: self.on_changed(), self._skip_broken_file
         )
         self.player.addListener(self.listener)
         share_session(
@@ -82,10 +83,11 @@ class Playback:
         """Play the start file, with the other files of its group around it."""
         self._start_service()
         self.group_id = start.group_id
-        self.player.clearMediaItems()
+        # All at once: adding files one by one is slow for a big group.
+        items = ArrayList()
         for file in files:
-            self.player.addMediaItem(self._media_item(file))
-        self.player.seekTo(files.index(start), 0)
+            items.add(self._media_item(file))
+        self.player.setMediaItems(items, files.index(start), 0)
         self.player.prepare()
         self.player.play()
 
@@ -134,6 +136,13 @@ class Playback:
         self.player.stop()
         self.player.clearMediaItems()
         self.group_id = None
+
+    def _skip_broken_file(self) -> None:
+        """One bad file should not stop the rest of the group."""
+        self.on_error(self.file_name)
+        if self.player.hasNextMediaItem():
+            self.player.seekToNextMediaItem()
+            self.player.prepare()
 
     def _loaded_ids(self) -> list[int]:
         count = self.player.getMediaItemCount()

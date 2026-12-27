@@ -32,10 +32,14 @@ src/gloria/
   app.py             Starts the app
   gui/               Everything the user sees
     screens/         Full pages: home page, group screen, loading screen
-    widgets/         Reusable parts: group row, file row, player bar
+    widgets/         Reusable parts: header, list of rows, row menu, player bar
     dialogs/         Pop-ups: import choice, no space, rename, delete
     toasts/          Short messages: success and error
-    messages.py      All the text shown in toasts and dialogs
+    navigation.py    Decides which screen is showing
+    importing.py     The steps of an import
+    changing.py      The steps to rename or delete something
+    android.py       Small Android helpers that Toga lacks
+    messages.py      All the text shown to the user
   database/          Saves and reads groups and files
   importer/          Finds, checks and copies audio files
   player/            Plays audio and handles the outside controls
@@ -46,16 +50,18 @@ src/gloria/
 Like a component in Angular, every screen, widget, dialog and toast has its own folder with four files. For example:
 
 ```
-gui/widgets/group_row/
-  group_row.py             The widget: what is on it and how it is laid out
-  group_row_methods.py     Methods: what happens when the user taps something
-  group_row_functions.py   Functions: small helpers, such as turning seconds into h:m:s
-  group_row_styles.py      Styles: colours, sizes and spacing
+gui/widgets/row_list/
+  row_list.py             The widget: what is on it
+  row_list_methods.py     Methods: what happens when the user taps something
+  row_list_functions.py   Functions: small helpers, such as turning seconds into h:m:s
+  row_list_styles.py      Styles: colours, sizes and spacing
 ```
 
 - **Methods** belong to the widget and can use or change it (`self`).
 - **Functions** do not know about the widget. They take values and return a result, so they are easy to test.
 - No colours, sizes or spacing outside the styles file.
+- Leave out a file that would be empty. A simple pop-up, for example, is only one file.
+- Helpers that several parts share go in one file directly in `gui/`, such as `time_text.py`.
 
 ### Size limits
 

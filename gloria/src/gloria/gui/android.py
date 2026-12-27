@@ -7,6 +7,8 @@ from android.view import Gravity, View
 from androidx.lifecycle import Lifecycle
 from java import dynamic_proxy
 
+ICON_LIFT = 5
+
 
 class TapListener(dynamic_proxy(View.OnClickListener)):
     def __init__(self, action: Callable[[], None]) -> None:
@@ -23,6 +25,8 @@ def make_icon_button(
     """Make a label react to taps. Screen readers read the description."""
     native = label._impl.native
     native.setGravity(Gravity.CENTER)
+    # Symbols such as + sit low in their line, so push them up to the middle.
+    native.setTranslationY(-to_pixels(ICON_LIFT))
     native.setContentDescription(description)
     native.setOnClickListener(TapListener(action))
 

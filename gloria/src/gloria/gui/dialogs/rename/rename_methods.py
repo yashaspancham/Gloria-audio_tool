@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from android.text import Editable, TextWatcher
+from android.view import WindowManager
 from java import dynamic_proxy
 from java.lang import CharSequence
 
@@ -41,6 +42,11 @@ class RenameMethods:
     async def ask_name(self: RenameDialog) -> str | None:
         """Return the new name, or None if the user cancelled."""
         self.input.addTextChangedListener(NameWatcher(self))
+        self.input.requestFocus()
+        self.input.setSelection(self.input.length())
+        self.native.getWindow().setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+        )
         if await self.ask() != messages.UPDATE:
             return None
         return self.typed_name()

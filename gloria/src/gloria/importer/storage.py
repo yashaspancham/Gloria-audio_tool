@@ -21,8 +21,13 @@ COPY_CHUNK = 1024 * 1024
 SPARE_SPACE = 50 * 1024 * 1024
 
 
+def private_folder() -> Path:
+    """Only Gloria can open this folder, and Android never backs it up online."""
+    return Path(str(toga.App.app._impl.native.getNoBackupFilesDir()))
+
+
 def audio_folder() -> Path:
-    folder = toga.App.app.paths.data / "audio"
+    folder = private_folder() / "audio"
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 
