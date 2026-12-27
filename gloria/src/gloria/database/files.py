@@ -48,3 +48,8 @@ def insert_files(
 def rename_file(file_id: int, name: str) -> None:
     with connect() as database:
         database.execute("UPDATE audio_file SET name = ? WHERE id = ?", (name, file_id))
+
+
+def delete_file(file_id: int) -> None:
+    with connect() as database:
+        database.execute("DELETE FROM audio_file WHERE id = ?", (file_id,))

@@ -33,3 +33,13 @@ NEW_NAME = "New Name:"
 UPDATE = "Update"
 UPDATED = "{old} has been successfully updated to {new}"
 UNABLE_TO_UPDATE = "Unable to update {name}"
+
+ARE_YOU_SURE = "Are you sure?"
+DELETE_GROUP = "You want to delete this group?"
+DELETE_FILE = "You want to delete this file?"
+DELETE_LAST_FILE = (
+    "This is the last file in the group. Deleting it will also delete the group."
+)
+NO = "No"
+DELETED = "{name} has been successfully deleted"
+UNABLE_TO_DELETE = "Unable to delete {name}"

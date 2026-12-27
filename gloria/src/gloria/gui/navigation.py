@@ -28,9 +28,10 @@ class Navigator:
         self._show(GroupScreen(self, group_id))
 
     def show_playback(self) -> None:
-        """Update the screen, and show the player bar once something is loaded."""
+        """Update the screen, and show the player bar while something is loaded."""
         self.screen.show_playback()
         if self.playback.file_id is None:
+            self.screen.remove(self.player_bar)
             return
         if self.player_bar.parent is not self.screen:
             self.screen.add(self.player_bar)

@@ -119,6 +119,22 @@ class Playback:
             item = self.player.getMediaItemAt(place).buildUpon()
             self.player.replaceMediaItem(place, item.setMediaMetadata(details).build())
 
+    def remove_file(self, file_id: int) -> None:
+        """Stop if this file is loaded in the player bar, or else just skip it later."""
+        if file_id == self.file_id:
+            self.stop()
+        elif file_id in self._loaded_ids():
+            self.player.removeMediaItem(self._loaded_ids().index(file_id))
+
+    def stop_group(self, group_id: int) -> None:
+        if group_id == self.group_id:
+            self.stop()
+
+    def stop(self) -> None:
+        self.player.stop()
+        self.player.clearMediaItems()
+        self.group_id = None
+
     def _loaded_ids(self) -> list[int]:
         count = self.player.getMediaItemCount()
         return [int(self.player.getMediaItemAt(i).mediaId) for i in range(count)]
