@@ -130,7 +130,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F6    | Check for free storage before importing                                  | Done        |
 | F4    | Show a loading screen during an import                                   | Done        |
 | F1    | Import a folder from the home page as a new group                        | Done        |
-| F3    | Import files into an open group                                          | Not started |
+| F3    | Import files into an open group                                          | Done        |
 | F12   | Play all supported audio formats                                         | Not started |
 | F13   | Play, pause, seek, next and previous                                     | Not started |
 | F14   | Play the next file in the group automatically                            | Not started |
