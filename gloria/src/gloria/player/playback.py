@@ -7,6 +7,7 @@ from functools import cache
 from pathlib import Path
 
 import toga
+from android.app import PendingIntent
 from android.content import Intent
 from android.net import Uri
 from androidx.media3.common import AudioAttributes, C, MediaItem, MediaMetadata
@@ -47,7 +48,11 @@ class Playback:
             lambda: self.on_changed(), lambda: self.on_error(self.file_name)
         )
         self.player.addListener(self.listener)
-        share_session(MediaSession.Builder(self.context, self.player).build())
+        share_session(
+            MediaSession.Builder(self.context, self.player)
+            .setSessionActivity(self._open_app())
+            .build()
+        )
 
     @property
     def file_id(self) -> int | None:
@@ -127,6 +132,14 @@ class Playback:
             .setHandleAudioBecomingNoisy(True)
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
+        )
+
+    def _open_app(self) -> PendingIntent:
+        """What tapping the notification does."""
+        package = self.context.getPackageName()
+        intent = self.context.getPackageManager().getLaunchIntentForPackage(package)
+        return PendingIntent.getActivity(
+            self.context, 0, intent, PendingIntent.FLAG_IMMUTABLE
         )
 
     def _start_service(self) -> None:
