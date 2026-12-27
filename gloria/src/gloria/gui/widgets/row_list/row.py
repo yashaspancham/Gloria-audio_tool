@@ -1,4 +1,4 @@
-"""One row: a play button with the length under it, and the name."""
+"""One row: a play button with the length under it, the name and a menu."""
 
 from __future__ import annotations
 
@@ -28,13 +28,17 @@ class Row:
         self.left_side.addView(self.play_icon)
         self.left_side.addView(self.length)
         self.name = TextView(context)
+        self.menu_icon = TextView(context)
+        self.menu_icon.setText("☰")
         self.native = LinearLayout(context)
         self.native.setId(View.generateViewId())
         self.native.addView(self.left_side)
         self.native.addView(self.name)
+        self.native.addView(self.menu_icon)
         styles.style_row(self)
         self.native.setOnClickListener(TapListener(self._open))
         self.left_side.setOnClickListener(TapListener(self._play))
+        self.menu_icon.setOnClickListener(TapListener(self._open_menu))
 
     def show(self, position: int) -> None:
         self.position = position
@@ -46,6 +50,7 @@ class Row:
         self.play_icon.setImageResource(PAUSE if is_playing else PLAY)
         action = messages.PAUSE if is_playing else messages.PLAY
         self.left_side.setContentDescription(f"{action} {item.name}")
+        self.menu_icon.setContentDescription(f"{messages.MENU} {item.name}")
         styles.mark_current(self, is_current)
 
     def _open(self) -> None:
@@ -53,3 +58,6 @@ class Row:
 
     def _play(self) -> None:
         self.row_list.play_row(self.position)
+
+    def _open_menu(self) -> None:
+        self.row_list.open_menu(self.position, self.menu_icon)

@@ -137,7 +137,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F15   | Keep playing in the background or with the screen off                    | Done        |
 | F16   | Control playback from the notification, lock screen and headphones       | Done        |
 | F17   | Pause for calls and when headphones disconnect, and resume after calls   | Done        |
-| F10   | Rename a group or file                                                   | Not started |
+| F10   | Rename a group or file                                                   | Done        |
 | F11   | Delete a group or file                                                   | Not started |
 | F18   | Work offline, with no ads, accounts or tracking                          | Not started |
 

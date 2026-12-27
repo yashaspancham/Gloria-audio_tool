@@ -43,3 +43,8 @@ def insert_files(
             for position, file in enumerate(files, start=first)
         ],
     )
+
+
+def rename_file(file_id: int, name: str) -> None:
+    with connect() as database:
+        database.execute("UPDATE audio_file SET name = ? WHERE id = ?", (name, file_id))

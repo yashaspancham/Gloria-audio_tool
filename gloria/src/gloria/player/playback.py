@@ -103,6 +103,26 @@ class Playback:
     def seek(self, position_ms: int) -> None:
         self.player.seekTo(position_ms)
 
+    def add_new_files(self, group_id: int, files: list[AudioFile]) -> None:
+        """Files that were just imported also play, if their group is playing."""
+        if group_id == self.group_id:
+            loaded = set(self._loaded_ids())
+            for file in files:
+                if file.id not in loaded:
+                    self.player.addMediaItem(self._media_item(file))
+
+    def rename_file(self, file_id: int, name: str) -> None:
+        """Also show the new name in the notification."""
+        if file_id in self._loaded_ids():
+            place = self._loaded_ids().index(file_id)
+            details = MediaMetadata.Builder().setTitle(name).build()
+            item = self.player.getMediaItemAt(place).buildUpon()
+            self.player.replaceMediaItem(place, item.setMediaMetadata(details).build())
+
+    def _loaded_ids(self) -> list[int]:
+        count = self.player.getMediaItemCount()
+        return [int(self.player.getMediaItemAt(i).mediaId) for i in range(count)]
+
     def _media_item(self, file: AudioFile) -> MediaItem:
         path = str(self.audio_folder / file.stored_name)
         return (

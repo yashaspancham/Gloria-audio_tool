@@ -23,6 +23,8 @@ ICON_SIZE = 32
 LENGTH_TEXT = 12
 NAME_TEXT = 18
 NAME_SPACE = 8
+MENU_SIZE = 48
+MENU_TEXT = 22
 # Half see-through grey, so it works in light and dark mode.
 CURRENT_ROW = "#40808080"
 
@@ -48,6 +50,10 @@ def style_row(row: Row) -> None:
         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0
     )
     row.name.setLayoutParams(fill_the_rest)
+    menu = to_pixels(MENU_SIZE)
+    row.menu_icon.setLayoutParams(LinearLayout.LayoutParams(menu, menu))
+    row.menu_icon.setGravity(Gravity.CENTER)
+    row.menu_icon.setTextSize(MENU_TEXT)
 
 
 def mark_current(row: Row, is_current: bool) -> None:

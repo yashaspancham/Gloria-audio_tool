@@ -40,3 +40,10 @@ def add_group(name: str, files: list[NewFile]) -> int:
         ).lastrowid
         insert_files(database, group_id, files)
         return group_id
+
+
+def rename_group(group_id: int, name: str) -> None:
+    with connect() as database:
+        database.execute(
+            "UPDATE audio_group SET name = ? WHERE id = ?", (name, group_id)
+        )
