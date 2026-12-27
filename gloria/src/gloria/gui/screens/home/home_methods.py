@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from gloria.database.models import AudioGroup
 from gloria.gui import messages
 from gloria.gui.dialogs.import_choice.import_choice import ImportChoiceDialog
-from gloria.gui.importing import import_files
+from gloria.gui.importing import import_files, pick
 from gloria.gui.tasks import start_task
 from gloria.importer.file_picker import pick_files
 from gloria.importer.folder_picker import pick_folder
@@ -28,12 +28,12 @@ class HomeMethods:
             await self.import_picked_folder()
 
     async def import_picked_files(self: HomeScreen) -> None:
-        files = await pick_files()
+        files = await pick(pick_files)
         if files and await import_files(files):
             self.navigator.show_home()
 
     async def import_picked_folder(self: HomeScreen) -> None:
-        folder = await pick_folder()
+        folder = await pick(pick_folder)
         if folder and await import_files(folder.files, new_group=folder.name):
             self.navigator.show_home()
 
