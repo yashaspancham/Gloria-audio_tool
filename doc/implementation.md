@@ -118,7 +118,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | ----- | ------------------------------------------------------------------------ | ----------- |
 | G1    | Switch between screens, replacing the audio test screen                  | Done        |
 | G2    | Pop-ups: a shared base for all dialogs                                   | Done        |
-| G3    | Toasts: green for success and red for errors. Toga does not have these   | Not started |
+| G3    | Toasts: green for success and red for errors. Toga does not have these   | Done        |
 | G4    | Row menu with Edit and Delete                                            | Not started |
 | G5    | Folder picker. Toga does not have one on Android                         | Not started |
 | G6    | Turn off the internet permission that Briefcase adds                     | Not started |
