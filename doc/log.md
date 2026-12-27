@@ -13,10 +13,9 @@ Read this first if you are picking up the project, whether you are a person or a
 ## Where things stand
 
 - **Done:** requirements, wireframe, features and testing doc, and setup. A "Hello from Gloria" app runs in the Android emulator.
-- **Not started:** every MVP feature (F1 to F18).
-- **Next:** update part 2 of [implementation.md](implementation.md) for Python, agree on the Git rules in the [style guide](style.md), then build the MVP features.
-- **Audio test passed:** Python can play audio in the background on Android. The test is on the `audio-test` branch and is not merged. Still untested: a real phone, unplugging headphones, newer Android versions, and swiping the app away while it plays.
-- **Out of date:** part 2 of [implementation.md](implementation.md) still describes the Kotlin plan.
+- **MVP progress:** see the status table in [implementation.md](implementation.md).
+- **Next:** build G1, the first item in that table. The Git rules in the [style guide](style.md) are still to be agreed.
+- **Audio test passed:** Python can play audio in the background on Android. Still untested: a real phone, unplugging headphones, newer Android versions, and swiping the app away while it plays.
 
 ## Where to find things
 
@@ -68,6 +67,9 @@ Read this first if you are picking up the project, whether you are a person or a
 | D-29  | 2026-12-27 | Open Android's own file picker directly                                                                                                | Toga has no file or folder picker on Android yet                                                               | To confirm       |
 | D-30  | 2026-12-27 | One command to develop (`tools/dev.py`) and one to build (`tools/build.py`). They work in any editor                                   | Yashas's choice                                                                                                | Agreed           |
 | D-31  | 2026-12-27 | After a save, restart the whole app instead of a true hot reload                                                                       | BeeWare has no hot reload for Android. An update takes about 10 seconds                                        | Agreed           |
+| D-32  | 2026-12-27 | Build one item at a time, tracked in the status table in the implementation doc                                                        | Yashas's choice                                                                                                | Agreed           |
+| D-33  | 2026-12-27 | Add six groundwork items (G1 to G6) and build from top to bottom                                                                       | The features need them, and none of the docs listed them                                                       | To confirm       |
+| D-34  | 2026-12-27 | Use SQLite for the database                                                                                                            | It comes with Python, so nothing extra is needed                                                               | To confirm       |
 
 ## History
 
@@ -88,3 +90,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | Knowledge base written, and the BeeWare text moved there from the README                                                                                                                      |
 | 2026-12-27 | README moved to the top of the repo, with the development setup steps. A code change takes about 9 seconds to appear in the emulator                                                          |
 | 2026-12-27 | Added and tested `tools/dev.py` and `tools/build.py`: updating on save, saving during an update, showing a code mistake, stopping with Ctrl+C, and building from a clean copy                 |
+| 2026-12-27 | Part 2 of the implementation doc rewritten for Python, with a status table                                                                                                                    |
