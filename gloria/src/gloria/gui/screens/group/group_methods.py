@@ -6,9 +6,11 @@ from typing import TYPE_CHECKING
 
 from gloria.database.files import files_in_group
 from gloria.database.models import AudioFile
-from gloria.gui.changing import ask_and_rename
+from gloria.gui import messages
+from gloria.gui.changing import ask_and_delete, ask_and_rename
 from gloria.gui.importing import import_files, pick
 from gloria.gui.tasks import start_task
+from gloria.importer.deleter import delete_one_file, delete_whole_group
 from gloria.importer.file_picker import pick_files
 
 if TYPE_CHECKING:
@@ -42,7 +44,28 @@ class GroupMethods:
             self.reload()
 
     def delete_file(self: GroupScreen, file: AudioFile) -> None:
-        """Deleting is added with F11."""
+        if len(self.rows.items) == 1:
+            start_task(self.confirm_and_delete_last(file))
+        else:
+            start_task(self.confirm_and_delete(file))
+
+    async def confirm_and_delete(self: GroupScreen, file: AudioFile) -> None:
+        def delete() -> None:
+            self.navigator.playback.remove_file(file.id)
+            delete_one_file(file)
+
+        if await ask_and_delete(file.name, messages.DELETE_FILE, delete):
+            self.reload()
+
+    async def confirm_and_delete_last(self: GroupScreen, file: AudioFile) -> None:
+        """A group cannot be empty, so it goes together with its last file."""
+
+        def delete() -> None:
+            self.navigator.playback.stop_group(file.group_id)
+            delete_whole_group(file.group_id)
+
+        if await ask_and_delete(file.name, messages.DELETE_LAST_FILE, delete):
+            self.navigator.show_home()
 
     def reload(self: GroupScreen) -> None:
         self.rows.set_items(files_in_group(self.group_id))

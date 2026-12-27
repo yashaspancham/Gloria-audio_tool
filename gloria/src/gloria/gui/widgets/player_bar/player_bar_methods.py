@@ -57,7 +57,8 @@ class PlayerBarMethods:
     def show_playback(self: PlayerBar) -> None:
         playing = self.playback.is_playing
         self.play_icon.setImageResource(PAUSE if playing else PLAY)
-        self.play_icon.setContentDescription(messages.PAUSE if playing else messages.PLAY)
+        action = messages.PAUSE if playing else messages.PLAY
+        self.play_icon.setContentDescription(action)
         self.name.setText(self.playback.file_name)
         self.show_position()
         if playing and not self.is_ticking:

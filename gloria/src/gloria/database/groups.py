@@ -47,3 +47,9 @@ def rename_group(group_id: int, name: str) -> None:
         database.execute(
             "UPDATE audio_group SET name = ? WHERE id = ?", (name, group_id)
         )
+
+
+def delete_group(group_id: int) -> None:
+    """Also deletes the details of the group's files."""
+    with connect() as database:
+        database.execute("DELETE FROM audio_group WHERE id = ?", (group_id,))

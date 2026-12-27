@@ -8,10 +8,11 @@ from gloria.database.files import files_in_group
 from gloria.database.groups import all_groups
 from gloria.database.models import AudioGroup
 from gloria.gui import messages
-from gloria.gui.changing import ask_and_rename
+from gloria.gui.changing import ask_and_delete, ask_and_rename
 from gloria.gui.dialogs.import_choice.import_choice import ImportChoiceDialog
 from gloria.gui.importing import import_files, pick
 from gloria.gui.tasks import start_task
+from gloria.importer.deleter import delete_whole_group
 from gloria.importer.file_picker import pick_files
 from gloria.importer.folder_picker import pick_folder
 
@@ -59,7 +60,15 @@ class HomeMethods:
             self.rows.set_items(all_groups())
 
     def delete_group(self: HomeScreen, group: AudioGroup) -> None:
-        """Deleting is added with F11."""
+        start_task(self.confirm_and_delete(group))
+
+    async def confirm_and_delete(self: HomeScreen, group: AudioGroup) -> None:
+        def delete() -> None:
+            self.navigator.playback.stop_group(group.id)
+            delete_whole_group(group.id)
+
+        if await ask_and_delete(group.name, messages.DELETE_GROUP, delete):
+            self.navigator.show_home()
 
     def show_playback(self: HomeScreen) -> None:
         playback = self.navigator.playback
