@@ -7,6 +7,7 @@ from gloria.gui import messages
 from gloria.gui.toasts.message_toast.message_toast import show_error
 from gloria.importer.importer import import_as_new_group, import_into_group
 from gloria.importer.picked_file import PickedFile
+from gloria.importer.supported import only_supported
 
 
 async def import_files(
@@ -17,6 +18,10 @@ async def import_files(
     A new group without a name is named after its first file.
     Returns whether anything was imported.
     """
+    files = only_supported(files)
+    if not files:
+        show_error(messages.NO_SUPPORTED_AUDIO)
+        return False
     try:
         if group_id is None:
             name = new_group or files[0].name
