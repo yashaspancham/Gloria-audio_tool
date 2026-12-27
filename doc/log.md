@@ -20,15 +20,16 @@ Read this first if you are picking up the project, whether you are a person or a
 
 ## Where to find things
 
-| What                                | Where                                                               |
-| ----------------------------------- | ------------------------------------------------------------------- |
-| What the app must do                | [requirements.md](requirements.md)                                  |
-| Features and how to test them       | [features-and-testing.md](features-and-testing.md)                  |
-| Setup steps and the build plan      | [implementation.md](implementation.md)                              |
-| How the repo and code are organised | [style.md](style.md)                                                |
-| Tokens used in each phase           | [token-usage.md](token-usage.md)                                    |
-| Wireframe                           | [Figma](https://www.figma.com/design/QfAE80bBKT9PIhWy3OzaXM/Gloria) |
-| App code                            | `gloria/src/gloria/app.py`                                          |
+| What                                 | Where                                                               |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| What the app must do                 | [requirements.md](requirements.md)                                  |
+| Features and how to test them        | [features-and-testing.md](features-and-testing.md)                  |
+| Setup steps and the build plan       | [implementation.md](implementation.md)                              |
+| How the repo and code are organised  | [style.md](style.md)                                                |
+| Tools used, with links to learn them | [knowledge-base.md](knowledge-base.md)                              |
+| Tokens used in each phase            | [token-usage.md](token-usage.md)                                    |
+| Wireframe                            | [Figma](https://www.figma.com/design/QfAE80bBKT9PIhWy3OzaXM/Gloria) |
+| App code                             | `gloria/src/gloria/app.py`                                          |
 
 ## Decisions
 
@@ -82,3 +83,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | Audio test built and run in the emulator. All passed: playing a file, 60 seconds with the screen off, lock screen pause and play, pausing for a call and resuming after it, and media buttons |
 | 2026-12-27 | Builds failed with "Access is denied" while MarkText had the Gloria folder open, because it keeps every subfolder open. Worked around by building from a temporary copy                       |
 | 2026-12-27 | Found that Briefcase adds the internet permission by default. It must be turned off for F18 (R-15)                                                                                            |
+| 2026-12-27 | Knowledge base written, and the BeeWare text moved there from the README                                                                                                                      |

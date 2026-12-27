@@ -101,3 +101,4 @@ _To be decided next._
 ## 8. Packages
 
 - Ask Yashas before adding a new package, and record why in [log.md](log.md).
+- Add every new package or tool to the [knowledge base](knowledge-base.md).
