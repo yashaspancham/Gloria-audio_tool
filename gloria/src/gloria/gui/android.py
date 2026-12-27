@@ -4,6 +4,7 @@ from collections.abc import Callable
 
 import toga
 from android.view import Gravity, View
+from androidx.lifecycle import Lifecycle
 from java import dynamic_proxy
 
 
@@ -42,3 +43,9 @@ def to_pixels(size: int) -> int:
     """Turn a size that looks the same on every phone into this phone's pixels."""
     metrics = toga.App.app._impl.native.getResources().getDisplayMetrics()
     return round(size * metrics.density)
+
+
+def app_is_visible() -> bool:
+    """False while the screen is off or another app is in front."""
+    state = toga.App.app._impl.native.getLifecycle().getCurrentState()
+    return state.isAtLeast(Lifecycle.State.STARTED)

@@ -23,4 +23,6 @@ OK = "OK"
 
 PLAY = "Play"
 PAUSE = "Pause"
+NEXT = "Next"
+PREVIOUS = "Previous"
 UNABLE_TO_PLAY = "Unable to play {name}"

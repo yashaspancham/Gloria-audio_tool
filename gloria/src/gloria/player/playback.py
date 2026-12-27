@@ -9,6 +9,8 @@ from android.net import Uri
 from androidx.media3.common import AudioAttributes, C, MediaItem, MediaMetadata
 from androidx.media3.common.util import Util
 from androidx.media3.exoplayer import ExoPlayer
+from androidx.media3.exoplayer.source import DefaultMediaSourceFactory
+from androidx.media3.extractor import DefaultExtractorsFactory
 from androidx.media3.session import MediaSession
 from java.io import File
 
@@ -45,6 +47,15 @@ class Playback:
         return str(self.player.getMediaMetadata().title or "")
 
     @property
+    def position_ms(self) -> int:
+        return max(0, self.player.getCurrentPosition())
+
+    @property
+    def duration_ms(self) -> int:
+        """0 until Android has read the file."""
+        return max(0, self.player.getDuration())
+
+    @property
     def is_playing(self) -> bool:
         """Whether to show a pause button."""
         return not Util.shouldShowPlayButton(self.player)
@@ -64,6 +75,16 @@ class Playback:
         """Play or pause. After the last file has ended, it plays again."""
         Util.handlePlayPauseButtonAction(self.player)
 
+    def next(self) -> None:
+        self.player.seekToNext()
+
+    def previous(self) -> None:
+        """Go to the previous file, or first back to the start of this one."""
+        self.player.seekToPrevious()
+
+    def seek(self, position_ms: int) -> None:
+        self.player.seekTo(position_ms)
+
     def _media_item(self, file: AudioFile) -> MediaItem:
         path = str(self.audio_folder / file.stored_name)
         return (
@@ -81,9 +102,14 @@ class Playback:
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
             .build()
         )
+        # AAC and some MP3 files have no index, so seeking has to estimate.
+        extractors = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(True)
         # True makes Media3 pause for calls and resume afterwards.
         return (
             ExoPlayer.Builder(self.context)
+            .setMediaSourceFactory(
+                DefaultMediaSourceFactory(self.context, extractors)
+            )
             .setAudioAttributes(attributes, True)
             .setHandleAudioBecomingNoisy(True)
             .setWakeMode(C.WAKE_MODE_LOCAL)
