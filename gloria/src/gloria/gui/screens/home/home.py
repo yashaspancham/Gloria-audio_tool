@@ -1,0 +1,27 @@
+"""The home page: all groups, or an import hint if there are none."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import toga
+
+from gloria.gui import messages
+from gloria.gui.screens.home import home_styles as styles
+from gloria.gui.screens.home.home_methods import HomeMethods
+from gloria.gui.widgets.header.header import Header
+
+if TYPE_CHECKING:
+    from gloria.gui.navigation import Navigator
+
+
+class HomeScreen(toga.Box, HomeMethods):
+    def __init__(self, navigator: Navigator) -> None:
+        super().__init__(style=styles.SCREEN)
+        self.navigator = navigator
+        self.add(Header(messages.APP_NAME, on_import=self.start_import))
+        self.add(self._empty_hint())
+
+    def _empty_hint(self) -> toga.Box:
+        hint = toga.Label(messages.EMPTY_HOME, style=styles.HINT)
+        return toga.Box(children=[hint], style=styles.EMPTY)

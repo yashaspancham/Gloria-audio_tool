@@ -2,13 +2,15 @@
 
 import toga
 
-from gloria.gui.screens.audio_test.audio_test import AudioTestScreen
+from gloria.gui.navigation import Navigator
 
 
 class Gloria(toga.App):
     def startup(self) -> None:
-        self.main_window = toga.MainWindow(title=self.formal_name)
-        self.main_window.content = AudioTestScreen()
+        # A plain Window has no title bar: each screen shows its own header.
+        self.main_window = toga.Window(title=self.formal_name)
+        self.navigator = Navigator(self.main_window)
+        self.navigator.show_home()
         self.main_window.show()
 
 

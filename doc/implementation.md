@@ -116,7 +116,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 
 | Index | What                                                                     | Status      |
 | ----- | ------------------------------------------------------------------------ | ----------- |
-| G1    | Switch between screens, replacing the audio test screen                  | Not started |
+| G1    | Switch between screens, replacing the audio test screen                  | Done        |
 | G2    | Pop-ups: a shared base for all dialogs                                   | Not started |
 | G3    | Toasts: green for success and red for errors. Toga does not have these   | Not started |
 | G4    | Row menu with Edit and Delete                                            | Not started |

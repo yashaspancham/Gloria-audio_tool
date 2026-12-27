@@ -98,7 +98,9 @@ _To be decided after the MVP is built._
 
 ## 7. Git
 
-_To be decided next._
+- Each item in the status table of [implementation.md](implementation.md) gets its own branch, such as `g1-screens`.
+- Commit messages start with the item: `G1: Add the home and group screens`.
+- Merge the branch into `main` when the item is done, then start the next one.
 
 ## 8. Packages
 

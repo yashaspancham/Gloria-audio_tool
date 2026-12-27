@@ -14,7 +14,7 @@ Read this first if you are picking up the project, whether you are a person or a
 
 - **Done:** requirements, wireframe, features and testing doc, and setup. A "Hello from Gloria" app runs in the Android emulator.
 - **MVP progress:** see the status table in [implementation.md](implementation.md).
-- **Next:** build G1, the first item in that table. The Git rules in the [style guide](style.md) are still to be agreed.
+- **Next:** build G1, the first item in that table.
 - **Audio test passed:** Python can play audio in the background on Android. Still untested: a real phone, unplugging headphones, newer Android versions, and swiping the app away while it plays.
 
 ## Where to find things
@@ -70,6 +70,8 @@ Read this first if you are picking up the project, whether you are a person or a
 | D-32  | 2026-12-27 | Build one item at a time, tracked in the status table in the implementation doc                                                        | Yashas's choice                                                                                                | Agreed           |
 | D-33  | 2026-12-27 | Add six groundwork items (G1 to G6) and build from top to bottom                                                                       | The features need them, and none of the docs listed them                                                       | To confirm       |
 | D-34  | 2026-12-27 | Use SQLite for the database                                                                                                            | It comes with Python, so nothing extra is needed                                                               | To confirm       |
+| D-35  | 2026-12-27 | Each item in the status table gets its own branch, merged into `main` when it is done, one after another                               | Yashas's choice                                                                                                | Agreed           |
+| D-36  | 2026-12-27 | Back on the home page sends the app to the background instead of closing it                                                            | Closing it can stop the audio and break reopening the app                                                      | To confirm       |
 
 ## History
 
