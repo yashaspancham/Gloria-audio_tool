@@ -1,4 +1,4 @@
-"""Small helpers for rows."""
+"""Turns times into text."""
 
 
 def format_time(milliseconds: int) -> str:

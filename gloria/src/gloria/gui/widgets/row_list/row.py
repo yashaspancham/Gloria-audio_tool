@@ -12,7 +12,7 @@ from gloria.gui import messages
 from gloria.gui.android import TapListener
 from gloria.gui.icons import PAUSE, PLAY
 from gloria.gui.widgets.row_list import row_list_styles as styles
-from gloria.gui.widgets.row_list.row_list_functions import format_time
+from gloria.gui.time_text import format_time
 
 if TYPE_CHECKING:
     from gloria.gui.widgets.row_list.row_list import RowList
