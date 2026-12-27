@@ -14,6 +14,7 @@ How the repo and the code are organised. Everyone who changes the code follows t
 
 ```
 Gloria/
+  README.md          Introduction and development setup
   doc/               All documents
   gloria/            The app
     pyproject.toml   App settings and packages

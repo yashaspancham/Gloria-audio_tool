@@ -84,3 +84,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | Builds failed with "Access is denied" while MarkText had the Gloria folder open, because it keeps every subfolder open. Worked around by building from a temporary copy                       |
 | 2026-12-27 | Found that Briefcase adds the internet permission by default. It must be turned off for F18 (R-15)                                                                                            |
 | 2026-12-27 | Knowledge base written, and the BeeWare text moved there from the README                                                                                                                      |
+| 2026-12-27 | README moved to the top of the repo, with the development setup steps. A code change takes about 9 seconds to appear in the emulator                                                          |
