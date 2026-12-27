@@ -133,7 +133,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F3    | Import files into an open group                                          | Done        |
 | F12   | Play all supported audio formats                                         | Done        |
 | F13   | Play, pause, seek, next and previous                                     | Done        |
-| F14   | Play the next file in the group automatically                            | Not started |
+| F14   | Play the next file in the group automatically                            | Done        |
 | F15   | Keep playing in the background or with the screen off                    | Not started |
 | F16   | Control playback from the notification, lock screen and headphones       | Not started |
 | F17   | Pause for calls and when headphones disconnect, and resume after calls   | Not started |
