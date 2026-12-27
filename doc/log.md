@@ -14,7 +14,7 @@ Read this first if you are picking up the project, whether you are a person or a
 
 - **Done:** requirements, wireframe, features and testing doc, and setup. A "Hello from Gloria" app runs in the Android emulator.
 - **Not started:** every MVP feature (F1 to F18).
-- **Next:** agree on the Git rules, the last open part of the [style guide](style.md). After that, connect the project to GitHub (Yashas is making the repo), then build a small test that plays audio with the screen off, with lock screen controls and pausing for calls.
+- **Next:** agree on the Git rules, the last open part of the [style guide](style.md). After that, build a small test that plays audio with the screen off, with lock screen controls and pausing for calls.
 - **Biggest risk:** nobody has shown yet that Python can do background playback well on Android (F15 to F17). If the test fails, go back to Kotlin.
 - **Out of date:** part 2 of [implementation.md](implementation.md) still describes the Kotlin plan. Update it after the audio test.
 
@@ -61,6 +61,7 @@ Read this first if you are picking up the project, whether you are a person or a
 | D-23  | 2026-12-27 | Keep all toast and dialog text in `gui/messages.py`                                                                                    | Wording is easy to find and change                                                                | Agreed           |
 | D-24  | 2026-12-27 | Decide how to test the code after the MVP is built. The tests in the features doc stay as they are                                     | Yashas's choice                                                                                   | Agreed           |
 | D-25  | 2026-12-27 | The size limits in D-21 are soft: the author checks them, not a tool                                                                   | Yashas's choice, for now                                                                          | Agreed           |
+| D-26  | 2026-12-27 | Every commit uses Yashas's own Git name and email, unless Yashas says otherwise                                                        | Yashas's choice                                                                                   | Agreed           |
 
 ## History
 
@@ -74,3 +75,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | Blank app created and checked on Windows and in the emulator. The template's one test passed                                                                                        |
 | 2026-12-27 | Style guide skeleton written, waiting for Yashas to review it                                                                                                                       |
 | 2026-12-27 | Project put in Git on the `main` branch, with docs and code in one repo. First commit made                                                                                          |
+| 2026-12-27 | Connected to GitHub: https://github.com/yashaspancham/Gloria-audio_tool                                                                                                             |
