@@ -6,7 +6,7 @@ from android.widget import ImageView, LinearLayout, SeekBar, TextView
 
 from gloria.gui.icons import NEXT, PREVIOUS
 from gloria.gui.widgets.player_bar import player_bar_styles as styles
-from gloria.gui.widgets.player_bar.player_bar_methods import PlayerBarMethods
+from gloria.gui.widgets.player_bar.player_bar_methods import PlayerBarMethods, Ticker
 from gloria.player.playback import Playback
 
 
@@ -16,6 +16,7 @@ class PlayerBar(toga.Box, PlayerBarMethods):
         self.playback = playback
         self.is_seeking = False
         self.is_ticking = False
+        self.ticker = Ticker(self)
         context = self._impl.native.getContext()
         self.play_icon = ImageView(context)
         self.previous_icon = ImageView(context)

@@ -1,6 +1,9 @@
 """Plays audio with Android's Media3 player."""
 
+from __future__ import annotations
+
 from collections.abc import Callable
+from functools import cache
 from pathlib import Path
 
 import toga
@@ -17,6 +20,16 @@ from java.io import File
 from gloria.database.models import AudioFile
 from gloria.player.playback_service import SERVICE_CLASS, share_session
 from gloria.player.playing_listener import PlayingListener
+
+
+@cache
+def shared_playback(audio_folder: Path) -> Playback:
+    """The app's only player.
+
+    Android can build the screen again while audio plays, such as when dark mode
+    turns on. The new screen then has to use the same player.
+    """
+    return Playback(audio_folder)
 
 
 class Playback:
