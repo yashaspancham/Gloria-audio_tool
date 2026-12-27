@@ -24,11 +24,15 @@ class RowList(toga.Box, RowListMethods):
         items: list[Item],
         on_open: Callable[[Item], None],
         on_play: Callable[[Item], None],
+        on_edit: Callable[[Item], None],
+        on_delete: Callable[[Item], None],
     ) -> None:
         super().__init__(style=styles.LIST)
         self.items = items
         self.on_open = on_open
         self.on_play = on_play
+        self.on_edit = on_edit
+        self.on_delete = on_delete
         self.current_id: int | None = None
         self.is_playing = False
         self.adapter = RowsAdapter(self)

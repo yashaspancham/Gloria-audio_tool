@@ -30,6 +30,10 @@ class GroupScreen(toga.Box, GroupMethods):
             )
         )
         self.rows = RowList(
-            files_in_group(group_id), on_open=self.play_file, on_play=self.play_file
+            files_in_group(group_id),
+            on_open=self.play_file,
+            on_play=self.play_file,
+            on_edit=self.edit_file,
+            on_delete=self.delete_file,
         )
         self.add(self.rows)

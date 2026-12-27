@@ -23,7 +23,11 @@ class HomeScreen(toga.Box, HomeMethods):
         self.navigator = navigator
         self.add(Header("", on_import=self.start_import))
         self.rows = RowList(
-            all_groups(), on_open=self.open_group, on_play=self.play_group
+            all_groups(),
+            on_open=self.open_group,
+            on_play=self.play_group,
+            on_edit=self.edit_group,
+            on_delete=self.delete_group,
         )
         self.add(self.rows if self.rows.items else self._empty_hint())
 

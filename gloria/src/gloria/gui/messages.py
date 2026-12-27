@@ -7,6 +7,7 @@ IMPORT = "Import"
 
 DELETE = "Delete"
 EDIT = "Edit"
+MENU = "Menu"
 CANCEL = "Cancel"
 
 SELECT = "Select"
@@ -26,3 +27,9 @@ PAUSE = "Pause"
 NEXT = "Next"
 PREVIOUS = "Previous"
 UNABLE_TO_PLAY = "Unable to play {name}"
+
+CHANGE_NAME = "Change Name for {name}"
+NEW_NAME = "New Name:"
+UPDATE = "Update"
+UPDATED = "{old} has been successfully updated to {new}"
+UNABLE_TO_UPDATE = "Unable to update {name}"

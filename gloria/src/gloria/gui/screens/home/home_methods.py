@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from gloria.database.files import files_in_group
+from gloria.database.groups import all_groups
 from gloria.database.models import AudioGroup
 from gloria.gui import messages
+from gloria.gui.changing import ask_and_rename
 from gloria.gui.dialogs.import_choice.import_choice import ImportChoiceDialog
 from gloria.gui.importing import import_files, pick
 from gloria.gui.tasks import start_task
@@ -48,6 +50,16 @@ class HomeMethods:
         else:
             files = files_in_group(group.id)
             playback.play(files, start=files[0])
+
+    def edit_group(self: HomeScreen, group: AudioGroup) -> None:
+        start_task(self.rename_group(group))
+
+    async def rename_group(self: HomeScreen, group: AudioGroup) -> None:
+        if await ask_and_rename(group):
+            self.rows.set_items(all_groups())
+
+    def delete_group(self: HomeScreen, group: AudioGroup) -> None:
+        """Deleting is added with F11."""
 
     def show_playback(self: HomeScreen) -> None:
         playback = self.navigator.playback

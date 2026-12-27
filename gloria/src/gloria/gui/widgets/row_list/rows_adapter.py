@@ -20,6 +20,11 @@ class RowsAdapter(dynamic_proxy(ListAdapter)):
         super().__init__()
         self.row_list = row_list
         self.rows: dict[int, Row] = {}
+        self.observers: list[DataSetObserver] = []
+
+    def items_changed(self) -> None:
+        for observer in self.observers:
+            observer.onChanged()
 
     def getView(self, position: int, reused: View | None, parent: ViewGroup) -> View:
         if reused is None:
@@ -58,7 +63,7 @@ class RowsAdapter(dynamic_proxy(ListAdapter)):
         return True
 
     def registerDataSetObserver(self, observer: DataSetObserver) -> None:
-        """Not needed: a screen makes a new list when its items change."""
+        self.observers.append(observer)
 
     def unregisterDataSetObserver(self, observer: DataSetObserver) -> None:
-        """Not needed, see above."""
+        self.observers.remove(observer)
