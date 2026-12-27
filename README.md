@@ -26,16 +26,28 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install briefcase==0.4.8
 ```
 
-**4. Run the app in the Android emulator**
+**4. Run the app**
 
 ```powershell
-cd gloria
-..\.venv\Scripts\briefcase.exe run android -u
+python tools/dev.py
 ```
 
 The first run downloads Java, the Android SDK and an emulator (a few GB), and asks you to accept Google's licence. This can take 15 minutes or more. Later runs are much faster.
 
-After changing the code, run the same command again.
+## Everyday commands
+
+Run these from the top folder of the project, in any terminal or editor.
+
+| To do this | Run this |
+| --- | --- |
+| Develop | `python tools/dev.py` |
+| Build the app file (APK) | `python tools/build.py` |
+
+**Develop** opens Gloria in the emulator. Each time you save a code file, the app updates and restarts by itself, which takes about 10 seconds. If there is a mistake in the code, the error appears in the terminal. Press **Ctrl+C** to stop.
+
+**Build** puts the APK in `gloria/dist`. It is a test version: fine for your own phone, but not for an app store.
+
+If you change `gloria/pyproject.toml`, run `..\.venv\Scripts\briefcase.exe create android` in the `gloria` folder once, so the new settings are used.
 
 **If the build fails with "Access is denied":** another program has the build folder open. Close editors such as MarkText that have the whole project folder open, and try again.
 

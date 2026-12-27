@@ -66,6 +66,8 @@ Read this first if you are picking up the project, whether you are a person or a
 | D-27  | 2026-12-27 | Keep the GitHub repo public. Look at the Figma file's sharing settings later                                                           | Gloria is open source                                                                                          | Agreed           |
 | D-28  | 2026-12-27 | Play audio with Media3 1.11.2, called from Python                                                                                      | Google's own audio library. It handles background playback, the lock screen and calls, and needed no Java code | To confirm       |
 | D-29  | 2026-12-27 | Open Android's own file picker directly                                                                                                | Toga has no file or folder picker on Android yet                                                               | To confirm       |
+| D-30  | 2026-12-27 | One command to develop (`tools/dev.py`) and one to build (`tools/build.py`). They work in any editor                                   | Yashas's choice                                                                                                | Agreed           |
+| D-31  | 2026-12-27 | After a save, restart the whole app instead of a true hot reload                                                                       | BeeWare has no hot reload for Android. An update takes about 10 seconds                                        | Agreed           |
 
 ## History
 
@@ -85,3 +87,4 @@ Read this first if you are picking up the project, whether you are a person or a
 | 2026-12-27 | Found that Briefcase adds the internet permission by default. It must be turned off for F18 (R-15)                                                                                            |
 | 2026-12-27 | Knowledge base written, and the BeeWare text moved there from the README                                                                                                                      |
 | 2026-12-27 | README moved to the top of the repo, with the development setup steps. A code change takes about 9 seconds to appear in the emulator                                                          |
+| 2026-12-27 | Added and tested `tools/dev.py` and `tools/build.py`: updating on save, saving during an update, showing a code mistake, stopping with Ctrl+C, and building from a clean copy                 |
