@@ -13,6 +13,7 @@ SELECT = "Select"
 IMPORT_CHOICE = "Import folder/file as needed"
 FOLDER = "Folder"
 FILE = "File"
+IMPORTING = "Importing..."
 UNABLE_TO_IMPORT = "Unable to import"
 NO_SUPPORTED_AUDIO = "No supported audio found"
 

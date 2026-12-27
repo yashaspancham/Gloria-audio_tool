@@ -5,6 +5,7 @@ import traceback
 
 from gloria.gui import messages
 from gloria.gui.dialogs.no_space.no_space import NoSpaceDialog
+from gloria.gui.screens.loading.loading import LoadingScreen
 from gloria.gui.toasts.message_toast.message_toast import show_error
 from gloria.importer.importer import import_as_new_group, import_into_group
 from gloria.importer.picked_file import PickedFile
@@ -28,11 +29,12 @@ async def import_files(
         await NoSpaceDialog().ask()
         return False
     try:
-        if group_id is None:
-            name = new_group or files[0].name
-            await asyncio.to_thread(import_as_new_group, name, files)
-        else:
-            await asyncio.to_thread(import_into_group, group_id, files)
+        with LoadingScreen():
+            if group_id is None:
+                name = new_group or files[0].name
+                await asyncio.to_thread(import_as_new_group, name, files)
+            else:
+                await asyncio.to_thread(import_into_group, group_id, files)
     except Exception:
         traceback.print_exc()
         show_error(messages.UNABLE_TO_IMPORT)
