@@ -2,22 +2,30 @@
 
 from __future__ import annotations
 
-import asyncio
 from typing import TYPE_CHECKING
 
 from android.widget import SeekBar
 from java import dynamic_proxy
+from java.lang import Runnable
 
 from gloria.gui import messages
 from gloria.gui.android import TapListener, app_is_visible
 from gloria.gui.icons import PAUSE, PLAY
-from gloria.gui.tasks import start_task
 from gloria.gui.time_text import format_time
 
 if TYPE_CHECKING:
     from gloria.gui.widgets.player_bar.player_bar import PlayerBar
 
-SECONDS_BETWEEN_UPDATES = 0.5
+MILLISECONDS_BETWEEN_UPDATES = 500
+
+
+class Ticker(dynamic_proxy(Runnable)):
+    def __init__(self, bar: PlayerBar) -> None:
+        super().__init__()
+        self.bar = bar
+
+    def run(self) -> None:
+        self.bar.follow_position()
 
 
 class SeekListener(dynamic_proxy(SeekBar.OnSeekBarChangeListener)):
@@ -53,18 +61,16 @@ class PlayerBarMethods:
         self.name.setText(self.playback.file_name)
         self.show_position()
         if playing and not self.is_ticking:
-            start_task(self.follow_position())
+            self.is_ticking = True
+            self.content.post(self.ticker)
 
-    async def follow_position(self: PlayerBar) -> None:
-        """Keep the time moving while the audio plays."""
-        self.is_ticking = True
-        try:
-            while self.playback.is_playing:
-                if app_is_visible():
-                    self.show_position()
-                await asyncio.sleep(SECONDS_BETWEEN_UPDATES)
-        finally:
-            self.is_ticking = False
+    def follow_position(self: PlayerBar) -> None:
+        """Keep the time moving while the audio plays and this bar is in use."""
+        self.is_ticking = self.playback.is_playing and self.content.isAttachedToWindow()
+        if self.is_ticking:
+            if app_is_visible():
+                self.show_position()
+            self.content.postDelayed(self.ticker, MILLISECONDS_BETWEEN_UPDATES)
 
     def show_position(self: PlayerBar) -> None:
         if self.is_seeking:
