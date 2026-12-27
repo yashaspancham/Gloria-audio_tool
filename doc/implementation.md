@@ -121,7 +121,7 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | G3    | Toasts: green for success and red for errors. Toga does not have these   | Done        |
 | G4    | Row menu with Edit and Delete                                            | Done        |
 | G5    | Folder picker. Toga does not have one on Android                         | Done        |
-| G6    | Turn off the internet permission that Briefcase adds                     | Not started |
+| G6    | Turn off the internet permission that Briefcase adds                     | Done        |
 | F7    | Store audio copies privately, with their details in a database           | Not started |
 | F8    | Show all groups on the home page, or an import hint if there are none    | Not started |
 | F9    | Open a group to see its files                                            | Not started |

@@ -198,6 +198,8 @@ android_manifest_application_extra_content = """
 "android.permission.FOREGROUND_SERVICE" = true
 "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" = true
 "android.permission.WAKE_LOCK" = true
+# Briefcase adds this one by default, but Gloria works fully offline
+"android.permission.INTERNET" = false
 
 # Web deployments
 [tool.briefcase.app.gloria.web]
