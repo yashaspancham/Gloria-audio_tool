@@ -19,7 +19,7 @@ class HomeScreen(toga.Box, HomeMethods):
     def __init__(self, navigator: Navigator) -> None:
         super().__init__(style=styles.SCREEN)
         self.navigator = navigator
-        self.add(Header(messages.APP_NAME, on_import=self.start_import))
+        self.add(Header("", on_import=self.start_import))
         self.add(self._empty_hint())
 
     def _empty_hint(self) -> toga.Box:
