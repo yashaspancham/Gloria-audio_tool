@@ -15,3 +15,7 @@ FOLDER = "Folder"
 FILE = "File"
 UNABLE_TO_IMPORT = "Unable to import"
 NO_SUPPORTED_AUDIO = "No supported audio found"
+
+NO_SPACE = "No space"
+NO_SPACE_DETAILS = "Not enough space to import. Free up some storage and try again."
+OK = "OK"

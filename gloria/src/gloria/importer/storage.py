@@ -16,6 +16,8 @@ from gloria.importer.activity import content_resolver
 from gloria.importer.picked_file import PickedFile
 
 COPY_CHUNK = 1024 * 1024
+# Left free, so that the phone and the database keep working after an import.
+SPARE_SPACE = 50 * 1024 * 1024
 
 
 def audio_folder() -> Path:
@@ -26,6 +28,11 @@ def audio_folder() -> Path:
 
 def stored_path(stored_name: str) -> Path:
     return audio_folder() / stored_name
+
+
+def has_space_for(files: list[PickedFile]) -> bool:
+    needed = sum(file.size for file in files) + SPARE_SPACE
+    return shutil.disk_usage(audio_folder()).free >= needed
 
 
 def copy_files(files: list[PickedFile]) -> list[NewFile]:

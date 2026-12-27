@@ -4,9 +4,11 @@ import asyncio
 import traceback
 
 from gloria.gui import messages
+from gloria.gui.dialogs.no_space.no_space import NoSpaceDialog
 from gloria.gui.toasts.message_toast.message_toast import show_error
 from gloria.importer.importer import import_as_new_group, import_into_group
 from gloria.importer.picked_file import PickedFile
+from gloria.importer.storage import has_space_for
 from gloria.importer.supported import only_supported
 
 
@@ -21,6 +23,9 @@ async def import_files(
     files = only_supported(files)
     if not files:
         show_error(messages.NO_SUPPORTED_AUDIO)
+        return False
+    if not has_space_for(files):
+        await NoSpaceDialog().ask()
         return False
     try:
         if group_id is None:
