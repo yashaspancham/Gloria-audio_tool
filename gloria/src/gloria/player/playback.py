@@ -45,7 +45,7 @@ class Playback:
         self.context = toga.App.app._impl.native.getApplicationContext()
         self.player = self._create_player()
         self.listener = PlayingListener(
-            lambda: self.on_changed(), lambda: self.on_error(self.file_name)
+            lambda: self.on_changed(), self._skip_broken_file
         )
         self.player.addListener(self.listener)
         share_session(
@@ -134,6 +134,13 @@ class Playback:
         self.player.stop()
         self.player.clearMediaItems()
         self.group_id = None
+
+    def _skip_broken_file(self) -> None:
+        """One bad file should not stop the rest of the group."""
+        self.on_error(self.file_name)
+        if self.player.hasNextMediaItem():
+            self.player.seekToNextMediaItem()
+            self.player.prepare()
 
     def _loaded_ids(self) -> list[int]:
         count = self.player.getMediaItemCount()

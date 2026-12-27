@@ -108,7 +108,7 @@ After changing the code, use `briefcase run android -u` to update the app in the
 
 ### Progress
 
-Built **one at a time, from top to bottom**. An item is done when it works in the emulator, passes its test in [features-and-testing.md](features-and-testing.md), and Yashas has tried it.
+Built **one at a time, from top to bottom**. An item is done when it works in the emulator and passes its test in [features-and-testing.md](features-and-testing.md). Yashas tries the whole MVP at the end.
 
 **G** items are groundwork: things the features need that have no feature of their own. **F** items are the features.
 
@@ -140,8 +140,6 @@ Built **one at a time, from top to bottom**. An item is done when it works in th
 | F10   | Rename a group or file                                                   | Done        |
 | F11   | Delete a group or file                                                   | Done        |
 | F18   | Work offline, with no ads, accounts or tracking                          | Done        |
-
-The audio test already proved that F15, F16 and F17 are possible, but they still have to be built into the real app.
 
 ### Tech stack
 
