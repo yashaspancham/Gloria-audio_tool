@@ -7,3 +7,10 @@ IMPORT = "Import"
 
 DELETE = "Delete"
 EDIT = "Edit"
+CANCEL = "Cancel"
+
+SELECT = "Select"
+IMPORT_CHOICE = "Import folder/file as needed"
+FOLDER = "Folder"
+FILE = "File"
+UNABLE_TO_IMPORT = "Unable to import"
